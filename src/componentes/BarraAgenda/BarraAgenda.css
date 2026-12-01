@@ -1,0 +1,244 @@
+.barraAgenda {
+    --superficie: #1a1a19;
+    --superficie-campo: #0f0f0e;
+    --borde: rgba(255, 255, 255, 0.06);
+    --borde-dorado: rgba(242, 202, 80, 0.16);
+    --texto-claro: #e5e2e3;
+    --texto-apagado: #cfc6b8;
+    --dorado-claro: #f2ca50;
+    --verde: #4fdea3;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 76rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--borde-dorado);
+    border-radius: 1rem;
+    background:
+        radial-gradient(ellipse 40rem 18rem at 15% 0%, rgba(242, 202, 80, 0.045) 0%, rgba(242, 202, 80, 0) 70%),
+        linear-gradient(135deg, #1c1b19 0%, #181817 55%, #151514 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.03),
+        0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: left;
+}
+
+.barraAgenda_encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.barraAgenda_antetitulo {
+    margin: 0;
+    margin-bottom: 1em;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--verde);
+}
+
+.barraAgenda_titulo {
+    margin: 0.4rem 0 0;
+    font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    color: var(--texto-claro);
+}
+
+.barraAgenda_descripcion {
+    margin: 0.7rem 0 0;
+    max-width: 48rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--texto-apagado);
+}
+
+.barraAgenda_formulario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(12rem, 1.05fr);
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.barraAgenda_campo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 0;
+    min-height: 4.75rem;
+    padding: 0.8rem 1.1rem 0.9rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.75rem;
+    background: var(--superficie-campo);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.barraAgenda_campo:hover {
+    border-color: rgba(242, 202, 80, 0.22);
+    background: #111110;
+}
+
+.barraAgenda_campo:focus-within {
+    border-color: rgba(242, 202, 80, 0.45);
+}
+
+.barraAgenda_etiqueta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--dorado-claro);
+}
+
+.barraAgenda_icono {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.barraAgenda_valor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-width: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--texto-claro);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.barraAgenda_valor--desplegable::after {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    flex-shrink: 0;
+    margin-right: 0.15rem;
+    border-right: 2px solid #8c8578;
+    border-bottom: 2px solid #8c8578;
+    transform: rotate(45deg);
+}
+
+.barraAgenda_fecha {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--texto-claro);
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.barraAgenda_fecha::-webkit-calendar-picker-indicator {
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.8;
+    filter: invert(80%) sepia(38%) saturate(640%) hue-rotate(357deg) brightness(103%) contrast(95%);
+}
+
+.barraAgenda_fecha::-webkit-datetime-edit {
+    padding: 0;
+}
+
+.barraAgenda_fecha:focus-visible {
+    outline: 2px solid var(--dorado-claro);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+.barraAgenda_consultar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-height: 4.75rem;
+    padding: 0 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: #22c98a;
+    color: #04392a;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(34, 201, 138, 0.18);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.barraAgenda_consultar svg {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex-shrink: 0;
+}
+
+.barraAgenda_consultar:hover {
+    background: #34dda0;
+    box-shadow: 0 12px 30px rgba(34, 201, 138, 0.28);
+}
+
+.barraAgenda_consultar:active {
+    transform: translateY(1px);
+}
+
+.barraAgenda_consultar:focus-visible {
+    outline: 2px solid #7cf0c2;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+    .barraAgenda_formulario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .barraAgenda_consultar {
+        grid-column: 1 / -1;
+        min-height: 3.75rem;
+    }
+}
+
+@media (max-width: 760px) {
+    .barraAgenda {
+        padding: 1.25rem;
+    }
+
+    .barraAgenda_titulo {
+        font-size: clamp(1.85rem, 7vw, 2.4rem);
+    }
+
+    .barraAgenda_descripcion {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .barraAgenda_formulario {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
