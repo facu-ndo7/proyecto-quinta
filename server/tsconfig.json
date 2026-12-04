@@ -1,13 +1,15 @@
 {
   "compilerOptions": {
-    "rootDir": ".",
+    "rootDir": "./src",
     "outDir": "./dist",
 
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "target": "ES2022",
     "lib": ["ES2022"],
-    "types": ["node"],
+    "types": [
+      "node"
+    ],
 
     "sourceMap": true,
     "declaration": true,
@@ -22,7 +24,8 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "resolveJsonModule": true
   },
   "include": ["src/index.ts", "src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
